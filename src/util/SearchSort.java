@@ -14,11 +14,20 @@ public class SearchSort {
                 .collect(Collectors.toList());
     }
 
-    public static List<Product> searchByCategory(List<Product> products , String category) {
-        return products.stream()
-                .filter(p -> p.getCategory().equalsIgnoreCase(category))
-                .collect(Collectors.toList());
+    public static List<Product> searchByCategory(List<Product> products, String category) {
+    if (category == null || category.trim().isEmpty()) {
+        return products;
     }
+    
+    String searchCategory = category.trim().toLowerCase();
+    
+    return products.stream()
+        .filter(p -> {
+            if (p.getCategory() == null) return false;
+            return p.getCategory().trim().toLowerCase().contains(searchCategory);
+        })
+        .collect(Collectors.toList());
+}
 
     public static List<Product> searchByNameAndCategory(List<Product> products , String name , String category) {
         return products.stream().filter(p -> p.getName().toLowerCase().contains(name.toLowerCase()) &&
