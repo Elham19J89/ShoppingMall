@@ -4,53 +4,56 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class ShoppingCart {
-    private Map<Product , Integer> items = new HashMap<>();
+    private Map<Product , Integer> items;
 
-    public Map<Product , Integer> getItems(){
-
-        return items;
+    public ShoppingCart() {
+        items = new HashMap<>();
     }
 
-    public void addProduct(Product product){
-        if(items.containsKey(product)){
-            int currentQuantity = items.get(product);
-            items.put(product , currentQuantity + 1);
+    public void addProduct(Product product , int quantity) {
+        if (items.containsKey(product)) {
+            int currentQty = items.get(product);
+            items.put(product, currentQty + quantity);
+        } else {
+            items.put(product , quantity);
         }
-        else{
-            items.put(product , 1);
-        }
-
     }
 
-
-    public void removeProduct(Product product){
-        if(items.containsKey(product)){
-            int currentQuantity = items.get(product);
-            if(currentQuantity > 1){
-                items.put(product , currentQuantity-1);
-            }
-            else{
-                items.remove(product);
-            }
-
-        }
-
+    public void removeProduct(Product product) {
+        items.remove(product);
     }
 
+    public void updateQuantity(Product product , int quantity) {
+        if (quantity <= 0) {
+            items.remove(product);
+        } else {
+            items.put(product , quantity);
+        }
+    }
 
-
-    public double getTotalPrice(){
+    public double getTotalPrice() {
         double total = 0;
-
-        for(Map.Entry<Product , Integer> entry : items.entrySet()){
-            Product product = entry.getKey();
-            int quantity = entry.getValue();
-            total = total + product.getPrice()*quantity;
+        for (Map.Entry<Product , Integer> entry : items.entrySet()) {
+            total += entry.getKey().getPrice() * entry.getValue();
         }
         return total;
     }
 
+    public Map<Product , Integer> getItems() {
+        return items;
+    }
+
+    public void clear() {
+        items.clear();
+    }
+
+    public int getTotalItems() {
+        int total = 0;
+        for (int quantity : items.values()) {
+            total += quantity;
+        }
+        return total;
+    }
 
 }
-
 

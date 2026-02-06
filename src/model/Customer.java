@@ -1,28 +1,59 @@
 package model;
 
-public class Customer extends User {
-    private ShoppingCart shoppingCart;
+public class Customer {
+    private int id;
+    private String username;
+    private String password;
+    private String email;
     private double balance;
+    private ShoppingCart cart;
 
-    public Customer(int id , String username , double balance){
-        super(id , username);
+    public Customer(int id , String username , String password , String email , double balance) {
+        this.id = id;
+        this.username = username;
+        this.password = password;
+        this.email = email;
         this.balance = balance;
-        this.shoppingCart = new ShoppingCart();
+        this.cart = new ShoppingCart();
     }
 
-    public ShoppingCart getShoppingCart(){
-
-        return shoppingCart;
+    public int getId() {
+        return id;
     }
-
-    public double getBalance(){
-
+    public String getUsername() {
+        return username;
+    }
+    public String getPassword() {
+        return password;
+    }
+    public String getEmail() {
+        return email;
+    }
+    public double getBalance() {
         return balance;
     }
+    public ShoppingCart getCart() {
+        return cart;
+    }
 
-    public void setBalance(double balance){
+    public boolean deductBalance(double amount) {
+        if(balance >= amount) {
+            balance -= amount;
+            return true;
+        }
+        return false;
+
+    }
+
+    public void addBalance(double amount) {
+
+        balance += amount;
+    }
+
+    public void setBalance(double balance) {
 
         this.balance = balance;
     }
+
 
 }
