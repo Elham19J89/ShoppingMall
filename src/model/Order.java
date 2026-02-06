@@ -7,14 +7,12 @@ public class Order {
     private Customer customer;
     private Map<Product , Integer> items;
     private double totalAmount;
-    private String status;
 
     public Order(int id , Customer customer , Map<Product , Integer> items , double totalAmount) {
         this.id = id;
         this.customer = customer;
         this.items = items;
         this.totalAmount = totalAmount;
-        this.status = "Completed";
     }
 
     public int getId() {
@@ -28,9 +26,6 @@ public class Order {
     }
     public double getTotalAmount() {
         return totalAmount;
-    }
-    public String getStatus() {
-        return status;
     }
 
 }
