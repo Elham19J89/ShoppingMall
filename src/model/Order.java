@@ -1,13 +1,11 @@
 package model;
 
-import java.time.LocalDateTime;
 import java.util.Map;
 
 public class Order {
     private int id;
     private Customer customer;
     private Map<Product , Integer> items;
-    private LocalDateTime orderDate;
     private double totalAmount;
     private String status;
 
@@ -16,7 +14,6 @@ public class Order {
         this.customer = customer;
         this.items = items;
         this.totalAmount = totalAmount;
-        this.orderDate = LocalDateTime.now();
         this.status = "Completed";
     }
 
@@ -28,9 +25,6 @@ public class Order {
     }
     public Map<Product, Integer> getItems() {
         return items;
-    }
-    public LocalDateTime getOrderDate() {
-        return orderDate;
     }
     public double getTotalAmount() {
         return totalAmount;
